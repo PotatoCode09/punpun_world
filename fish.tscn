@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3 uid="uid://2bpio0glhrgf"]
+
+[ext_resource type="Texture2D" uid="uid://67jigiaf5hb1" path="res://PunpunResources/punpunAnimation/fish/fish1_20240507184406.png" id="1_x62fy"]
+[ext_resource type="Texture2D" uid="uid://c20t0jc4isqjn" path="res://PunpunResources/punpunAnimation/fish/fish1_20240507184412.png" id="2_58c4h"]
+[ext_resource type="Texture2D" uid="uid://cv4ujrkwue85i" path="res://PunpunResources/punpunAnimation/fish/fish2_20240507184455.png" id="3_y7ueu"]
+[ext_resource type="Texture2D" uid="uid://co4a55erkrsmt" path="res://PunpunResources/punpunAnimation/fish/fish2_20240507184504.png" id="4_aktkw"]
+[ext_resource type="Texture2D" uid="uid://b4b1oibqf5tqc" path="res://PunpunResources/punpunAnimation/fish/fish3_20240507184517.png" id="5_bu0mr"]
+[ext_resource type="Texture2D" uid="uid://igh7ne0p5y5w" path="res://PunpunResources/punpunAnimation/fish/fish3_20240507184520.png" id="6_hx1re"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fl6ui"]
+radius = 16.1555
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8bim3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_x62fy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_58c4h")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.8
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lcnpf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_y7ueu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_aktkw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.7
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h0kqu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bu0mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hx1re")
+}],
+"loop": true,
+"name": &"default",
+"speed": 0.5
+}]
+
+[node name="fish" type="StaticBody2D"]
+
+[node name="fish1" type="CollisionShape2D" parent="."]
+position = Vector2(226, 82)
+scale = Vector2(0.522, 0.7)
+shape = SubResource("CircleShape2D_fl6ui")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="fish1"]
+position = Vector2(4, -2)
+scale = Vector2(0.851708, 0.838524)
+sprite_frames = SubResource("SpriteFrames_8bim3")
+autoplay = "default"
+frame_progress = 0.120366
+
+[node name="fish2" type="CollisionShape2D" parent="."]
+position = Vector2(24, -215)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("CircleShape2D_fl6ui")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="fish2"]
+sprite_frames = SubResource("SpriteFrames_lcnpf")
+autoplay = "default"
+frame_progress = 0.164017
+
+[node name="fish3" type="CollisionShape2D" parent="."]
+position = Vector2(-43, 14)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("CircleShape2D_fl6ui")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="fish3"]
+position = Vector2(2, 1)
+sprite_frames = SubResource("SpriteFrames_h0kqu")
+autoplay = "default"
+frame_progress = 0.498233

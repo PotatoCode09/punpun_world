@@ -1,0 +1,101 @@
+[gd_scene load_steps=11 format=3 uid="uid://chslxun3d1dpp"]
+
+[ext_resource type="PackedScene" uid="uid://bv25htkpic5eu" path="res://comet.tscn" id="1_rtsdd"]
+[ext_resource type="PackedScene" uid="uid://b0sj02wnn7o7e" path="res://world.tscn" id="1_vgncl"]
+[ext_resource type="PackedScene" uid="uid://k305c2lgdaa7" path="res://background.tscn" id="2_7re78"]
+[ext_resource type="PackedScene" uid="uid://c36nlahli5ry8" path="res://punpun.tscn" id="2_k1xsx"]
+[ext_resource type="Shader" path="res://bg.gdshader" id="3_f1yw7"]
+[ext_resource type="AudioStream" uid="uid://ctmsq152pprcc" path="res://PunpunResources/sfx/My Time - Bo En.mp3" id="5_76um4"]
+[ext_resource type="PackedScene" uid="uid://dq0jd6thq8ukr" path="res://bunnies.tscn" id="5_lmptp"]
+
+[sub_resource type="GDScript" id="GDScript_taeyh"]
+script/source = "extends Node2D
+
+@export var comet_scene: PackedScene
+
+@onready var theme = $theme
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	theme.play()
+	
+func _process(delta):
+	if !theme.is_playing():
+		theme.play()
+	
+func _on_comet_timer_timeout():
+	var comet = comet_scene.instantiate()
+	var comet_spawn_location = $CometPath/CometSpawnLocation
+	comet_spawn_location.progress_ratio = randf()
+	var direction = comet_spawn_location.rotation + PI / 2
+	comet.position = comet_spawn_location.position
+	direction += randf_range(-PI / 4, PI / 4)
+	comet.rotation = direction
+	var velocity = Vector2(randf_range(500, 250.0), 0.0)
+	comet.linear_velocity = velocity.rotated(direction)
+	print (\"hello\")
+	add_child(comet)
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gpo3n"]
+shader = ExtResource("3_f1yw7")
+
+[sub_resource type="Curve2D" id="Curve2D_vjlx2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -3912, -952, 0, 0, 0, 0, 3760, -968, 0, 0, 0, 0, 3760, 3336, 0, 0, 0, 0, -3896, 3352, 0, 0, 0, 0, -3912, -952)
+}
+point_count = 5
+
+[node name="Main" type="Node2D"]
+position = Vector2(-68, 10)
+scale = Vector2(1.2, 1.2)
+script = SubResource("GDScript_taeyh")
+comet_scene = ExtResource("1_rtsdd")
+
+[node name="TextureRect" parent="." instance=ExtResource("2_7re78")]
+material = SubResource("ShaderMaterial_gpo3n")
+offset_left = -3676.67
+offset_top = -1608.33
+offset_right = -2434.66
+offset_bottom = 30.6699
+scale = Vector2(-4.0925, 4.6948)
+expand_mode = 3
+stretch_mode = 1
+
+[node name="world" parent="." instance=ExtResource("1_vgncl")]
+position = Vector2(-95, 1031.67)
+scale = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-2.01794, 987.271)
+ignore_rotation = false
+zoom = Vector2(0.14, 0.14)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="Bunnies" parent="." instance=ExtResource("5_lmptp")]
+position = Vector2(501.667, 1890.83)
+rotation = -0.0041177
+scale = Vector2(1.39013, 1.54847)
+
+[node name="Punpun" parent="." instance=ExtResource("2_k1xsx")]
+position = Vector2(-537, 657)
+scale = Vector2(2.5, 2.407)
+motion_mode = 1
+
+[node name="theme" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_76um4")
+volume_db = -25.18
+pitch_scale = 0.76
+
+[node name="CometTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="CometPath" type="Path2D" parent="."]
+position = Vector2(56.6667, -8.33333)
+scale = Vector2(0.833333, 0.833333)
+curve = SubResource("Curve2D_vjlx2")
+
+[node name="CometSpawnLocation" type="PathFollow2D" parent="CometPath"]
+position = Vector2(-3912, -952)
+rotation = -0.0020855

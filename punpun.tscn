@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3 uid="uid://c36nlahli5ry8"]
+
+[ext_resource type="Script" path="res://punpun.gd" id="1_4xns1"]
+[ext_resource type="Texture2D" uid="uid://c5w106llsukwf" path="res://PunpunResources/punpunAnimation/idle/Punpun_Idle_20240507004542.png" id="2_eu7mg"]
+[ext_resource type="Texture2D" uid="uid://coahwp541br56" path="res://PunpunResources/punpunAnimation/idle/Punpun_Idle_20240507004544.png" id="3_wmtl4"]
+[ext_resource type="Texture2D" uid="uid://dx173epjchu8n" path="res://PunpunResources/punpunAnimation/idle/Punpun_Idle_20240507004546.png" id="4_72ik2"]
+[ext_resource type="Texture2D" uid="uid://rtbuirlj2mxi" path="res://PunpunResources/punpunAnimation/walking/Punpun_walk_20240507004508.png" id="5_j24dr"]
+[ext_resource type="Texture2D" uid="uid://bp4j2umgfl5dv" path="res://PunpunResources/punpunAnimation/walking/Punpun_walk_20240507004518.png" id="6_uuymb"]
+[ext_resource type="Texture2D" uid="uid://bfbesbhhpklc7" path="res://PunpunResources/punpunAnimation/walking/Punpun_walk_20240507004522.png" id="7_0x3mn"]
+[ext_resource type="AudioStream" uid="uid://dviougfn7vayr" path="res://PunpunResources/sfx/footsteps_grass_1-6810 (mp3cut.net).mp3" id="8_ou4u3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dg0ms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_eu7mg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wmtl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_72ik2")
+}],
+"loop": true,
+"name": &"idle_animation",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_j24dr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uuymb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0x3mn")
+}],
+"loop": true,
+"name": &"walking_animation",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_knc42"]
+radius = 9.1653
+
+[node name="Punpun" type="CharacterBody2D"]
+position = Vector2(-6, 4)
+scale = Vector2(0.723738, 0.765205)
+script = ExtResource("1_4xns1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8.29029, 36.5915)
+scale = Vector2(0.665796, 0.682433)
+sprite_frames = SubResource("SpriteFrames_dg0ms")
+animation = &"idle_animation"
+autoplay = "idle_animation"
+frame_progress = 0.0153307
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8.29029, 138.525)
+scale = Vector2(2.40685, 1.43515)
+shape = SubResource("CircleShape2D_knc42")
+
+[node name="walking" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_ou4u3")
+volume_db = -17.542
+
+[connection signal="ready" from="walking" to="." method="_on_walking_ready"]

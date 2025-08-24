@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cs5n80nax5mqk"]
+
+[ext_resource type="Texture2D" uid="uid://dily7ixj1fcm5" path="res://PunpunResources/punpunAnimation/flora/flora_20240507184618.png" id="1_6ggj2"]
+[ext_resource type="Texture2D" uid="uid://nk58nfre7nd2" path="res://PunpunResources/punpunAnimation/flora/flora_20240507184621.png" id="2_s0e4w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpy50"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lpm1y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6ggj2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_s0e4w")
+}],
+"loop": true,
+"name": &"flora",
+"speed": 0.5
+}]
+
+[node name="flora" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jpy50")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D"]
+sprite_frames = SubResource("SpriteFrames_lpm1y")
+animation = &"flora"
+autoplay = "flora"
+frame_progress = 0.590252

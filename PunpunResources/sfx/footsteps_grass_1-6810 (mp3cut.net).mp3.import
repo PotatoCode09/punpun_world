@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dviougfn7vayr"
+path="res://.godot/imported/footsteps_grass_1-6810 (mp3cut.net).mp3-28e67efc77259e6c059a160b74369e7c.mp3str"
+
+[deps]
+
+source_file="res://PunpunResources/sfx/footsteps_grass_1-6810 (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/footsteps_grass_1-6810 (mp3cut.net).mp3-28e67efc77259e6c059a160b74369e7c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

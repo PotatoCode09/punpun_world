@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://hxr6aqpd8cw0"]
+
+[ext_resource type="Texture2D" uid="uid://dhletylldd8k" path="res://PunpunResources/pond.png" id="1_ro83e"]
+
+[node name="pond" type="TextureRect"]
+offset_left = -1673.0
+offset_top = -353.0
+offset_right = 383.0
+offset_bottom = 1694.0
+texture = ExtResource("1_ro83e")

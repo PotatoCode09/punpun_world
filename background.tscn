@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://k305c2lgdaa7"]
+
+[ext_resource type="Texture2D" uid="uid://baairkoqno21c" path="res://PunpunResources/Background.jpg" id="1_uq22o"]
+
+[node name="TextureRect" type="TextureRect"]
+offset_left = -6.99998
+offset_top = 1248.0
+offset_right = 1235.0
+offset_bottom = 2887.0
+rotation = -1.56968
+texture = ExtResource("1_uq22o")

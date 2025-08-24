@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://chslxun3d1dpp"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_6vgnb"]
+[ext_resource type="PackedScene" uid="uid://b0sj02wnn7o7e" path="res://world.tscn" id="1_vgncl"]
+[ext_resource type="PackedScene" uid="uid://c36nlahli5ry8" path="res://punpun.tscn" id="2_k1xsx"]
+
+[node name="Main" type="Node2D"]
+position = Vector2(731, 44)
+script = ExtResource("1_6vgnb")
+
+[node name="world" parent="." instance=ExtResource("1_vgncl")]
+position = Vector2(-48.4282, 984.926)
+scale = Vector2(2, 2)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-2.01794, 987.271)
+scale = Vector2(5.64, 3.08)
+ignore_rotation = false
+zoom = Vector2(0.15, 0.15)
+
+[node name="Punpun" parent="." instance=ExtResource("2_k1xsx")]
+position = Vector2(-537, 657)
+scale = Vector2(2.5, 2.407)
+motion_mode = 1

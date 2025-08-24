@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://dq0jd6thq8ukr"]
+
+[ext_resource type="Texture2D" uid="uid://c2de3q477wfnu" path="res://PunpunResources/punpunAnimation/bunny/bnuy1_20240507184547.png" id="1_y3xs8"]
+[ext_resource type="Texture2D" uid="uid://baap2ibt3jg8d" path="res://PunpunResources/punpunAnimation/bunny/bnuy1_20240507184549.png" id="2_gqw8w"]
+[ext_resource type="Texture2D" uid="uid://bq77rune3ch2c" path="res://PunpunResources/punpunAnimation/bunny/bnuy2_20240507184810.png" id="3_284xa"]
+[ext_resource type="Texture2D" uid="uid://d3abg0ylucpby" path="res://PunpunResources/punpunAnimation/bunny/bnuy2_20240507184813.png" id="4_amtpl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tfv2a"]
+radius = 101.055
+height = 457.134
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ag1j0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_284xa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_amtpl")
+}],
+"loop": true,
+"name": &"bunny",
+"speed": 0.9
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uyyvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_y3xs8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gqw8w")
+}],
+"loop": true,
+"name": &"bunny",
+"speed": 1.5
+}]
+
+[node name="Bunnies" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-9.53674e-07, -44)
+rotation = -1.08676
+shape = SubResource("CapsuleShape2D_tfv2a")
+
+[node name="bnuy2" type="AnimatedSprite2D" parent="."]
+position = Vector2(87, -1.00001)
+rotation = -0.057337
+scale = Vector2(0.867086, 0.929869)
+sprite_frames = SubResource("SpriteFrames_ag1j0")
+animation = &"bunny"
+autoplay = "bunny"
+frame_progress = 0.79962
+
+[node name="bnuy1" type="AnimatedSprite2D" parent="."]
+position = Vector2(-101, -82)
+sprite_frames = SubResource("SpriteFrames_uyyvc")
+animation = &"bunny"
+autoplay = "bunny"
+frame_progress = 0.193422

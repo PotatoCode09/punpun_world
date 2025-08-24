@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0sj02wnn7o7e"]
+
+[ext_resource type="Texture2D" uid="uid://lg0adjhmfqrh" path="res://PunpunResources/world.png" id="1_vs58w"]
+[ext_resource type="Script" path="res://world.gd" id="2_30igo"]
+[ext_resource type="PackedScene" uid="uid://cs5n80nax5mqk" path="res://flora.tscn" id="3_gwvc8"]
+[ext_resource type="PackedScene" uid="uid://hxr6aqpd8cw0" path="res://pond.tscn" id="3_oa4b5"]
+[ext_resource type="PackedScene" uid="uid://2bpio0glhrgf" path="res://fish.tscn" id="6_avx4v"]
+
+[node name="world" type="Sprite2D"]
+position = Vector2(-66, 137)
+texture = ExtResource("1_vs58w")
+script = ExtResource("2_30igo")
+
+[node name="pond" parent="." instance=ExtResource("3_oa4b5")]
+offset_left = -1889.0
+offset_top = 75.0
+offset_right = 167.0
+offset_bottom = 2122.0
+
+[node name="worldborder" type="StaticBody2D" parent="."]
+
+[node name="circleborder" type="CollisionPolygon2D" parent="worldborder"]
+position = Vector2(12, 2.00001)
+scale = Vector2(0.998443, 0.982691)
+polygon = PackedVector2Array(-489.763, -305.284, -582.908, -196.399, -655.02, -33.5813, -683.063, 141.448, -677.054, 319.531, -630.982, 503.719, -546.851, 678.748, -342.533, 833.426, -158.246, 910.764, 50.078, 935.187, 226.352, 910.764, 510.795, 772.369, 663.032, 556.635, 727.132, 361.253, 735.145, 214.717, 715.113, 76.321, 667.039, -147.554, 546.851, -330.725, 382.596, -428.415, 202.315, -505.754, 54.0842, -526.106, -66.1029, -501.684, -178.278, -489.472, -302.471, -452.838, -426.664, -387.711, -488.761, -304.267, -500.78, -317.496, -298.465, -485.402, 66.1029, -542.388, 298.465, -491.508, 589.919, -307.319, 695.082, -135.343, 755.176, 174.012, 726.131, 469.12, 581.906, 718.435, 400.624, 856.831, 170.265, 941.293, -215.335, 934.17, -534.833, 731.664, -687.07, 458.944, -692.078, 8.14091, -612.954, -180.118, -500.78, -317.496)
+
+[node name="pondborder" type="CollisionPolygon2D" parent="worldborder"]
+polygon = PackedVector2Array(-508, 465, -520, 413, -518, 339, -488, 260, -432, 199, -379, 178, -327, 157, -279, 161, -232, 159, -155, 208, -93, 262, -19, 336, 22, 426, 27, 558, 62, 590, 106, 659, 119, 707, 116, 753, 96, 786, 22, 807, -64, 813, -152, 785, -184, 761, -261, 736, -342, 694, -397, 632, -480, 524)
+
+[node name="flora" parent="." instance=ExtResource("3_gwvc8")]
+position = Vector2(830, -104)
+rotation = 1.47653
+
+[node name="fish" parent="." instance=ExtResource("6_avx4v")]
+position = Vector2(-272, 512)
